@@ -2,7 +2,7 @@
 
 How htz.dev, the htz plugins and anything after them look. Read this before changing any interface.
 This repo is the source of truth: projects install it, and changes are made here.
-Values live in `css/`, not in this file. `pnpm gallery` shows them all.
+Values live in `css/`, not in this file. `pnpm gallery` shows them all. How to write is in `VOICE.md`.
 
 ## The idea
 
@@ -121,6 +121,74 @@ Tone is `--action` on the site and `--ink` in plugins, where a hue means data.
 - Interface changes use `--motion`: long enough to follow, short enough not to wait for. It is
   already off when the system asks for reduced motion. Drawings in code must check for that themselves.
 - Displays show the real signal or parameters. If one is only schematic, say so in the code.
+
+## Identity
+
+The drawings are in `identity/svg/` and hold no colours: ink parts take the text colour and signal parts
+take `--signal`. Put them inline so they follow the theme, with a name for screen readers, or hidden from them next to the same word.
+
+**Symbol.** One bar, then two, then four. Each row repeats twice as often as the one above, which is an
+octave, and frequency is what hertz counts. It also branches like the file tree.
+
+**Wordmark.** `htz` in JetBrains Mono Bold as outlines, with the gaps between the letters evened out.
+
+**Lockup.** The symbol stands on the baseline and is exactly as tall as the z, so its top bar runs on
+into the crossbar of the t. Don't resize or respace the parts; use `lockup.svg`.
+
+| Use                                             | File            | Smallest               |
+| ----------------------------------------------- | --------------- | ---------------------- |
+| First meeting: about page, post images, a video | `lockup.svg`    | 24px high              |
+| Where htz is already known, or space is short   | `wordmark.svg`  | 14px high              |
+| A square: avatar, large icon                    | `symbol.svg`    | 28px                   |
+| A square of 16px, or 32 and 48                  | `symbol-16.svg` | 16px, whole multiples  |
+| A product                                       | its own icon    | the same as the symbol |
+
+- Clear space on every side is half the symbol's height. Beside a product name in a plugin header, a
+  normal gap is enough.
+- In colour, only the top bar and the letters are `--signal`; the other bars are ink. That works on
+  `--well`, `--ground` and `--panel`, dark and light.
+- In one colour, set `--signal: currentColor` on it. Use this for print, engraving, a stamp, or on a
+  photo, in ink or in paper and nothing else.
+- Icons outside a page sit on a `--ground` square, dark everywhere, so they look the same in every tab.
+- Don't redraw, tilt, outline, animate for decoration, or put the letters in another font.
+
+**Product icons** share the symbol's bars. To draw the next one:
+
+1. Pick one thing the product shows or does: halo is a ring, plaits is woven strands, tempctl is six
+   pads, midimon is notes on a roll. Never an initial, a knob or a waveform: every product has those.
+2. Use a grid of 14 by 14. In `name.svg` a step is 4 units, so the drawing is 56 by 56 and reaches two
+   opposite edges.
+3. Only upright and level rectangles, 2 or more steps thick, with 1 step between neighbours. No curves
+   or diagonals. Five to nine pieces.
+4. One thing is signal: the note that sounds, the pad you hit, one strand. All the rest is ink.
+5. It must read in one colour. If it only works because of the signal part, change the shapes. That is
+   why plaits crosses upright and level strands: rows alone looked like a brick wall.
+6. Draw `name-16.svg` for 16px: 1px empty all round and every edge on a whole pixel. Don't scale down.
+7. Put it beside the others at 16px. If two can be mixed up, change the new one.
+
+Then add its name to `identity/export.mjs` and a line to `identity/social.json`, and run `pnpm run export`.
+
+**Exported files** are in `identity/export/`. Never edit them.
+
+| Folder or file                                  | For                                                   |
+| ----------------------------------------------- | ----------------------------------------------------- |
+| `*/favicon.svg`, `favicon.ico`                  | Browser tabs. Link both; the `.ico` is for older ones |
+| `*/apple-touch-icon.png`                        | Home screen on iPhone and iPad                        |
+| `*/icon-512.png`                                | Web app manifest, with purpose `any maskable`         |
+| `*/plugin-mac.png`                              | `ICON_BIG` in JUCE on the Mac. Give no `ICON_SMALL`   |
+| `*/plugin-windows.png`, `plugin-windows-16.png` | `ICON_BIG` and `ICON_SMALL` in JUCE on Windows        |
+| `htz/avatar.png`                                | GitHub and other profiles, square or round            |
+| `social/*.png`                                  | Link previews for the site and each product           |
+
+Finder shows the plugin icon on a standalone app. It draws `.vst3` and `.component` files as plain
+documents whatever icon they hold.
+
+**Social images** are 1200 by 630 and made from data. For posts, write a list such as
+`[{ "file": "my-post", "title": "How a growing branch makes a sound" }]` and run
+`pnpm exec htz-export posts.json public/social`. A long title gets smaller, down to 44px, and only then is cut.
+
+**Product page:** start from `gallery/product.html`. Everything marked as a placeholder must be replaced
+or removed before the page goes out.
 
 ## Before you finish
 
