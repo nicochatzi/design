@@ -185,7 +185,8 @@ documents whatever icon they hold.
 
 **Social images** are 1200 by 630 and made from data. For posts, write a list such as
 `[{ "file": "my-post", "title": "How a growing branch makes a sound" }]` and run
-`pnpm exec htz-export posts.json public/social`. A long title gets smaller, down to 44px, and only then is cut.
+`pnpm exec htz-export posts.json public/social`. It needs two packages that `@htz/design` does not install
+for you: `pnpm add -D fontkit @resvg/resvg-js`. A long title gets smaller, down to 44px, and only then is cut.
 
 **Product page:** start from `gallery/product.html`. Everything marked as a placeholder must be replaced
 or removed before the page goes out.

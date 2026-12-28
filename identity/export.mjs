@@ -6,9 +6,23 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Resvg } from '@resvg/resvg-js';
 import { colours, mark } from './marks.mjs';
-import { social } from './social.mjs';
+
+// Optional, so that a project which only needs the CSS and the icons does not install them.
+const missing = ['fontkit', '@resvg/resvg-js'].filter((name) => {
+  try {
+    import.meta.resolve(name);
+    return false;
+  } catch {
+    return true;
+  }
+});
+if (missing.length) {
+  console.error(`htz-export needs more packages. Run: pnpm add -D ${missing.join(' ')}`);
+  process.exit(1);
+}
+const { Resvg } = await import('@resvg/resvg-js');
+const { social } = await import('./social.mjs');
 
 const png = (svg, width) =>
   new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { loadSystemFonts: false } })
