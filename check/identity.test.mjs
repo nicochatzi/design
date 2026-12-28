@@ -44,6 +44,17 @@ test('drawings hold no colours of their own', () => {
   }
 });
 
+test('the name is the same drawing everywhere, with its own z', () => {
+  const read = (file) => readFileSync(here(file), 'utf8');
+  const wordmark = read('../identity/svg/wordmark.svg').match(/ d="([^"]+)"/)[1];
+  assert.ok(read('../gallery/product.html').includes(wordmark), 'product.html has an old wordmark');
+  // Two bars, then the slanted piece, with a gap between them.
+  const z =
+    /19h48\.7v11\.51h-48\.7zM\S+ 63\.49h48\.7v11\.51h-48\.7zM\S+ 35\.38h19\.48L\S+ 58\.62h-19\.48z$/;
+  assert.match(wordmark, z);
+  assert.match(read('../identity/svg/lockup.svg').match(/ d="([^"]+)"/)[1], z);
+});
+
 test('16px drawings are sharp at 1x and 2x, with 1px empty all round', () => {
   const small = drawings.filter((file) => file.endsWith('-16.svg'));
   assert.equal(small.length, 5);

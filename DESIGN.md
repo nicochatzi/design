@@ -130,7 +130,10 @@ take `--signal`. Put them inline so they follow the theme, with a name for scree
 **Symbol.** One bar, then two, then four. Each row repeats twice as often as the one above, which is an
 octave, and frequency is what hertz counts. It also branches like the file tree.
 
-**Wordmark.** `htz` in JetBrains Mono Bold as outlines, with the gaps between the letters evened out.
+**Wordmark.** The h and t are JetBrains Mono Bold as outlines, with even gaps. The z is our own: two level
+bars and a slanted piece between them that touches neither, like the rows of the symbol. Its bars are as
+thick as the crossbar of the t. No font has this z, so always use the drawing for the name as a mark.
+In a sentence, htz is ordinary text.
 
 **Lockup.** The symbol stands on the baseline and is exactly as tall as the z, so its top bar runs on
 into the crossbar of the t. Don't resize or respace the parts; use `lockup.svg`.
@@ -138,7 +141,7 @@ into the crossbar of the t. Don't resize or respace the parts; use `lockup.svg`.
 | Use                                             | File            | Smallest               |
 | ----------------------------------------------- | --------------- | ---------------------- |
 | First meeting: about page, post images, a video | `lockup.svg`    | 24px high              |
-| Where htz is already known, or space is short   | `wordmark.svg`  | 14px high              |
+| Where htz is already known, or space is short   | `wordmark.svg`  | 16px high              |
 | A square: avatar, large icon                    | `symbol.svg`    | 28px                   |
 | A square of 16px, or 32 and 48                  | `symbol-16.svg` | 16px, whole multiples  |
 | A product                                       | its own icon    | the same as the symbol |
@@ -150,7 +153,7 @@ into the crossbar of the t. Don't resize or respace the parts; use `lockup.svg`.
 - In one colour, set `--signal: currentColor` on it. Use this for print, engraving, a stamp, or on a
   photo, in ink or in paper and nothing else.
 - Icons outside a page sit on a `--ground` square, dark everywhere, so they look the same in every tab.
-- Don't redraw, tilt, outline, animate for decoration, or put the letters in another font.
+- Don't redraw, tilt, outline, animate for decoration, close the gaps in the z, or set the mark in a font.
 
 **Product icons** share the symbol's bars. To draw the next one:
 

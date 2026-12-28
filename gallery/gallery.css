@@ -503,9 +503,9 @@ figcaption {
   width: min(100%, 315px);
 }
 .stage .space {
-  /* Half the symbol is 28 of the drawing's 236.6 units. */
+  /* Half the symbol is 28 of the drawing's 240.1 units. */
   box-sizing: content-box;
-  width: min(80%, 237px);
+  width: min(80%, 240px);
   padding: 28px;
   outline: var(--rule-thin) dashed var(--muted);
 }
