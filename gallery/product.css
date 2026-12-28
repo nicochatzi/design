@@ -1,0 +1,232 @@
+/* The product page. Sizes and colours come from the shared variables, so it follows the theme. */
+@import "../css/fonts.css";
+@import "../css/htz.css";
+@import "../css/scale.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--weight-regular) var(--type-16) / var(--lead-text) var(--face-mono);
+}
+.light {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+}
+main {
+  display: grid;
+  gap: var(--space-48);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-24) var(--space-24) var(--space-64);
+}
+main > *,
+.pair > * {
+  min-width: 0;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: var(--action);
+  text-underline-offset: var(--space-4);
+  text-decoration-thickness: var(--rule-thin);
+}
+nav a {
+  display: inline-grid;
+  min-width: var(--control-touch);
+  min-height: var(--control-touch);
+  align-items: center;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: var(--rule-thick) solid var(--signal);
+  outline-offset: var(--space-2);
+}
+h1 {
+  color: var(--signal);
+  font-size: var(--type-name);
+  font-weight: var(--weight-bold);
+  line-height: var(--lead-name);
+}
+h2 {
+  margin-bottom: var(--space-16);
+  font-size: var(--type-24);
+  font-weight: var(--weight-semibold);
+  line-height: var(--lead-control);
+}
+h3 {
+  font-size: var(--type-16);
+  font-weight: var(--weight-semibold);
+}
+section > p,
+section li,
+header p {
+  max-width: 65ch;
+}
+
+/* Remove with the last placeholder */
+.template {
+  max-width: 75ch;
+  padding: var(--space-16);
+  border-radius: var(--corner);
+  background: var(--panel);
+}
+[data-placeholder] {
+  color: var(--muted);
+}
+[data-placeholder]::after {
+  content: " (placeholder)";
+}
+[data-placeholder]:empty::after {
+  content: "(placeholder)";
+}
+
+header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-12) var(--space-24);
+  align-items: center;
+}
+header p {
+  grid-column: 1 / -1;
+}
+.icon {
+  width: 56px;
+  height: 56px;
+}
+.demo iframe {
+  display: block;
+  width: 100%;
+  height: min(75vh, 720px);
+  min-height: 480px;
+  border: 0;
+  border-radius: var(--corner-outer);
+  background: var(--well);
+}
+.demo p {
+  margin-top: var(--space-12);
+}
+
+table {
+  width: 100%;
+  margin: var(--space-16) 0 var(--space-12);
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: var(--space-12) var(--space-24) var(--space-12) 0;
+  border-bottom: var(--rule-thin) solid var(--line);
+  font-weight: inherit;
+  text-align: left;
+}
+thead th {
+  color: var(--muted);
+  font-size: var(--type-14);
+}
+td .button {
+  margin: var(--space-4) var(--space-4) var(--space-4) 0;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-regular);
+  padding: 0 var(--space-12);
+  border: var(--rule-thin) solid color-mix(in srgb, var(--muted) 40%, transparent);
+  border-radius: var(--corner);
+  background: transparent;
+  color: var(--action);
+  font: var(--weight-semibold) var(--type-14) / var(--lead-control) var(--face-mono);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--motion);
+}
+.button:hover:not(:disabled) {
+  border-color: var(--action);
+}
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.quiet,
+dt {
+  color: var(--muted);
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-48);
+}
+ol,
+ul {
+  margin: var(--space-12) 0;
+  padding-left: var(--space-32);
+}
+ul {
+  padding-left: var(--space-24);
+}
+li + li {
+  margin-top: var(--space-4);
+}
+dl {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+}
+dd {
+  margin-bottom: var(--space-8);
+}
+article {
+  margin-top: var(--space-16);
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+footer svg {
+  display: block;
+  height: var(--space-24);
+}
+
+@media (max-width: 640px) {
+  main {
+    gap: var(--space-32);
+    padding: var(--space-8) var(--space-16) var(--space-48);
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-32);
+  }
+  .demo iframe {
+    height: 80vh;
+  }
+  /* The size moves under the system it belongs to. */
+  thead {
+    display: none;
+  }
+  tr {
+    display: grid;
+    padding: var(--space-12) 0;
+    border-bottom: var(--rule-thin) solid var(--line);
+  }
+  tr > * {
+    padding: 0;
+    border: 0;
+  }
+}

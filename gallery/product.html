@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- The product page template. Copy this file and product.css, change the words, and replace or remove
+     everything marked data-placeholder. Shown with halo. What to write: VOICE.md. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>halo</title>
+    <meta
+      name="description"
+      content="Play along with shifting chords, bass and plucked notes on a folding surface."
+    >
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../identity/export/halo/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./product.css">
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Site"><a href="./index.html#identity" aria-label="Home">~/</a></nav>
+
+      <p class="template">
+        This is a template, shown with halo. The name, the sentence and the demo are real.
+        Everything marked <span data-placeholder></span> is invented. Nothing here is released or
+        for sale.
+      </p>
+
+      <header>
+        <h1>halo</h1>
+        <svg class="icon" viewBox="0 0 56 56" aria-hidden="true">
+          <path fill="var(--signal, currentColor)" d="M16 0h24v8h-24z" />
+          <path
+            fill="currentColor"
+            d="M4 12h16v8h-16zM36 12h16v8h-16zM0 24h12v8h-12zM44 24h12v8h-12zM4 36h16v8h-16zM36 36h16v8h-16zM16 48h24v8h-24z"
+          />
+        </svg>
+        <p>Play along with shifting chords, bass and plucked notes on a folding surface.</p>
+      </header>
+
+      <section class="demo" aria-label="Demo">
+        <iframe
+          src="https://htz.dev/apps/halo/"
+          title="halo, playable demo"
+          allow="autoplay"
+          loading="lazy"
+        ></iframe>
+        <p><a href="https://htz.dev/apps/halo/">Open the demo on its own page</a></p>
+      </section>
+
+      <section id="download">
+        <h2>Download</h2>
+        <p>Version <span data-placeholder>0.0.0, 1 January 2030</span></p>
+        <!-- A real file is a link: <a class="button" href="halo-0.1.0-mac.pkg" download>AU</a>.
+             Leave out a system or format that does not exist. -->
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">System</th>
+              <th scope="col">Formats</th>
+              <th scope="col">Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">macOS</th>
+              <td>
+                <button type="button" class="button" disabled>AU</button>
+                <button type="button" class="button" disabled>VST3</button>
+                <button type="button" class="button" disabled>Standalone</button>
+              </td>
+              <td><span data-placeholder>00 MB</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Windows</th>
+              <td>
+                <button type="button" class="button" disabled>VST3</button>
+                <button type="button" class="button" disabled>Standalone</button>
+              </td>
+              <td><span data-placeholder>00 MB</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="quiet">These buttons are off because there are no files.</p>
+      </section>
+
+      <div class="pair">
+        <section id="install">
+          <h2>Install</h2>
+          <p><span data-placeholder>All steps</span></p>
+          <ol>
+            <li>Close your music software.</li>
+            <li>Open the file you downloaded and follow it to the end.</li>
+            <li>Open your music software again and look for halo under htz.</li>
+          </ol>
+          <p>If halo isn’t in the list, ask your music software to scan for plugins again.</p>
+        </section>
+
+        <section id="requirements">
+          <h2>Requirements</h2>
+          <p><span data-placeholder>All values</span></p>
+          <dl>
+            <dt>macOS</dt>
+            <dd>Version 00 or later</dd>
+            <dt>Windows</dt>
+            <dd>Version 00 or later</dd>
+            <dt>Music software</dt>
+            <dd>Anything that opens AU or VST3 instruments</dd>
+            <dt>Space</dt>
+            <dd>00 MB</dd>
+          </dl>
+        </section>
+      </div>
+
+      <section id="release-notes">
+        <h2>Release notes</h2>
+        <p><span data-placeholder>All notes</span></p>
+        <article>
+          <h3>0.0.0, 1 January 2030</h3>
+          <p>Each layer now has its own envelope.</p>
+          <ul>
+            <li>Added: attack and release for each layer.</li>
+            <li>
+              Changed: the reverb tail is shorter. Older presets sound drier; raise Decay to get the
+              tail back.
+            </li>
+            <li>Fixed: notes no longer hang when you stop the host while holding a chord.</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer>
+        <svg viewBox="0 0 158.6 75" role="img" aria-label="htz">
+          <path
+            fill="var(--signal, currentColor)"
+            d="M0 75V0.67H12.74V19L12.44 29.69H15.86L12.44 32.66Q12.44 25.75 16.47 21.86Q20.5 17.98 27.47 17.98Q35.74 17.98 40.7 23.47Q45.66 28.96 45.66 38.22V75H32.92V39.54Q32.92 34.48 30.25 31.71Q27.58 28.94 22.85 28.94Q18.1 28.94 15.42 31.82Q12.74 34.69 12.74 39.96V75ZM87.07 75Q79.06 75 74.54 70.54Q70.01 66.07 70.01 58.15V30.51H54.82V19H70.01V3.22H82.74V19H104.25V30.51H82.74V58.15Q82.74 63.49 87.96 63.49H103.23V75ZM113.41 75V63.45L142.63 30.21H114.35V19H157.44V30.55L127.97 63.79H158.56V75Z"
+          />
+        </svg>
+        <button type="button" class="button" id="theme">Use light theme</button>
+      </footer>
+    </main>
+    <script type="module">
+    // Only for looking at the template. On htz.dev the site's own switch does this.
+    document.querySelector('#theme').addEventListener('click', ({ currentTarget }) => {
+      const light = document.documentElement.classList.toggle('light');
+      currentTarget.textContent = `Use ${light ? 'dark' : 'light'} theme`;
+    });
+    </script>
+  </body>
+</html>

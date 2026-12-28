@@ -16,6 +16,58 @@ const shown = (name) => {
   return node;
 };
 
+// Identity: the drawings themselves, so the gallery cannot show an old one
+
+const named = (files) =>
+  Object.fromEntries(
+    Object.entries(files).map(([path, file]) => [
+      path.replace(/.*\/(svg|export)\/|\.\w+$/g, ''),
+      file,
+    ]),
+  );
+const drawings = named(
+  import.meta.glob('../identity/svg/*.svg', { query: '?raw', import: 'default', eager: true }),
+);
+const images = named(
+  import.meta.glob(['../identity/export/*/icon-512.png', '../identity/export/social/*.png'], {
+    query: '?url',
+    import: 'default',
+    eager: true,
+  }),
+);
+function drawMark(svg) {
+  const drawing = new DOMParser().parseFromString(drawings[svg.dataset.mark], 'image/svg+xml');
+  svg.setAttribute('viewBox', drawing.documentElement.getAttribute('viewBox'));
+  svg.innerHTML = drawing.documentElement.innerHTML;
+}
+
+for (const name of ['halo', 'plaits', 'tempctl', 'midimon']) {
+  const item = el('li');
+  item.innerHTML = `<svg aria-hidden="true" data-mark="${name}" class="icon"></svg>
+    <span class="one-colour"><svg aria-hidden="true" data-mark="${name}" class="icon"></svg></span>
+    <span class="small"><svg aria-hidden="true" data-mark="${name}-16" style="height: 32px"></svg>
+    <svg aria-hidden="true" data-mark="${name}-16" style="height: 16px"></svg>
+    <span class="one-colour"><svg aria-hidden="true" data-mark="${name}-16" style="height: 16px"></svg></span></span>
+    <span>${name}</span>`;
+  $('.products').append(item);
+}
+for (const name of ['htz', 'halo', 'plaits', 'tempctl', 'midimon']) {
+  const icon = el('img', { src: images[`${name}/icon-512`], alt: '', width: 64, height: 64 });
+  $('.files').append(el('li', {}, icon, name));
+}
+for (const [name, alt] of [
+  ['htz', 'htz: Small instruments you can play in the browser.'],
+  ['post', 'A post title'],
+  ['halo', 'halo'],
+  ['plaits', 'plaits'],
+  ['tempctl', 'tempctl'],
+  ['midimon', 'midimon'],
+]) {
+  const image = el('img', { src: images[`social/${name}`], alt, width: 1200, height: 630 });
+  $('.social').append(el('li', {}, image));
+}
+for (const svg of $$('[data-mark]')) drawMark(svg);
+
 // Colour
 
 for (const [name, job] of [
