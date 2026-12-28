@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>htz design</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./gallery.css">
+    <script type="module" src="./gallery.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>htz design</h1>
+        <p>
+          The look shared by htz.dev and the htz plugins. The rules are in <code>DESIGN.md</code>.
+        </p>
+        <nav aria-label="Sections">
+          <ul class="tree">
+            <li>
+              <a href="#panel">in use</a>
+              <ul>
+                <li><a href="#panel">plugin panel</a></li>
+                <li><a href="#reading">reading page</a></li>
+                <li><a href="#error">error</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#colour">language</a>
+              <ul>
+                <li><a href="#colour">colour</a></li>
+                <li><a href="#type">type</a></li>
+                <li><a href="#space">space</a></li>
+                <li><a href="#shape">shape</a></li>
+                <li><a href="#buttons">buttons</a></li>
+                <li><a href="#motion">motion</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <button type="button" class="button" id="theme">Use light theme</button>
+
+      <section id="panel">
+        <h2>In use: a plugin panel</h2>
+        <p>Drag a curve or turn a knob. Each layer has one hue.</p>
+        <div class="plugin">
+          <header class="bar">
+            <strong>plaits</strong><span>Perform</span><span>Motion</span>
+          </header>
+        </div>
+      </section>
+
+      <section id="reading">
+        <h2>In use: a reading page</h2>
+        <article class="page">
+          <p class="home"><a href="#reading">~/</a></p>
+          <h3 class="name">halo</h3>
+          <p class="date">28 December 2026</p>
+          <p>
+            This page is a specimen. Its words stand in for a real product page, so read the shapes
+            and not the claims. <a href="#panel">Play it in the browser</a>
+            before you download it.
+          </p>
+          <h4>What the drawing shows</h4>
+          <p>
+            Every line is one voice. It thickens with loudness and thins as the note decays, so a
+            chord looks like what it sounds like.
+          </p>
+          <pre><code><i>// louder voices draw thicker lines</i>
+<b class="k">const</b> width = <b class="f">scale</b>(voice.level, <b class="n">1</b>, <b class="n">2</b>);
+<b class="f">draw</b>(line, { width, colour: <b class="s">'var(--sand)'</b> });</code></pre>
+          <ul class="tree">
+            <li>
+              <a href="#reading">apps</a>
+              <ul>
+                <li><a href="#reading">halo</a></li>
+                <li><a href="#reading">plaits</a></li>
+              </ul>
+            </li>
+            <li><a href="#reading">projects</a></li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="error">
+        <h2>In use: an error</h2>
+        <p>Coral, and words that say what happened and what to do.</p>
+        <div class="notice" role="note">
+          <p class="wrong">Couldn’t open warm-pad.halo</p>
+          <p>A newer version of halo saved it. Update halo, then open the preset again.</p>
+          <p class="actions">
+            <button type="button" class="button">Get the update</button>
+            <button type="button" class="button">Choose another preset</button>
+          </p>
+        </div>
+      </section>
+
+      <section id="colour">
+        <h2>Colour</h2>
+        <h3>Surfaces, deepest first</h3>
+        <ul class="surfaces"></ul>
+        <h3>Text and roles</h3>
+        <ul class="swatches" id="roles"></ul>
+        <h3>Hues, for data only</h3>
+        <ul class="swatches" id="hues"></ul>
+      </section>
+
+      <section id="type">
+        <h2>Type</h2>
+        <ul class="types"></ul>
+        <div class="pair">
+          <div>
+            <h3>Two faces, four weights</h3>
+            <ul class="weights"></ul>
+          </div>
+          <div>
+            <h3>Line heights</h3>
+            <ul class="leads">
+              <li>
+                <span class="token">--lead-name</span>
+                <p class="lead-name">resonant bodies</p>
+              </li>
+              <li>
+                <span class="token">--lead-control</span>
+                <p class="lead-control">
+                  Voice spread, wrapped onto a second line when a panel is narrow
+                </p>
+              </li>
+              <li>
+                <span class="token">--lead-text</span>
+                <p class="lead-text">
+                  Two strings ring in sympathy. Pull them apart and the chord opens; push them
+                  together and it beats.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="space">
+        <h2>Space</h2>
+        <ul class="spaces"></ul>
+        <h3>Control heights</h3>
+        <ul class="heights"></ul>
+      </section>
+
+      <section id="shape">
+        <h2>Shape</h2>
+        <ul class="shapes">
+          <li>
+            <i class="corner"></i><span class="token">--corner</span
+            ><span>Controls and panels</span>
+          </li>
+          <li>
+            <i class="corner outer"></i><span class="token">--corner-outer</span
+            ><span>Outer panels only</span>
+          </li>
+          <li>
+            <i class="corner round"></i><span class="token">--corner-round</span
+            ><span>Knobs, badges, toggles</span>
+          </li>
+          <li>
+            <i class="rule"></i><span class="token">--rule-thin</span
+            ><span>Separators, quiet drawing</span>
+          </li>
+          <li>
+            <i class="rule thick"></i><span class="token">--rule-thick</span
+            ><span>Focus, the active line</span>
+          </li>
+        </ul>
+        <h3>A shadow only under what floats</h3>
+        <p>
+          Menus and dialogs cast <span class="token">--shade</span>. The page behind a dialog dims
+          with
+          <span class="token">--scrim</span>. The panel underneath casts nothing.
+        </p>
+        <div class="floating">
+          <div class="dialog">
+            <h4>Replace this preset?</h4>
+            <p>The current sound has changes you haven’t saved.</p>
+            <p class="actions">
+              <button type="button" class="button">Keep it</button>
+              <button type="button" class="button">Replace</button>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="buttons">
+        <h2>Buttons</h2>
+        <p>Outlined, on the site and in plugins. Only buttons get an outline; panels do not.</p>
+        <ul class="states"></ul>
+      </section>
+
+      <section id="motion">
+        <h2>Motion</h2>
+        <p>
+          One speed, <span class="token">--motion</span>. If your system asks for reduced motion,
+          the marker jumps instead.
+        </p>
+        <div class="mover">
+          <button type="button" class="button" aria-pressed="false">Move</button>
+          <div class="track"><i></i></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="layer">
+      <div class="layer">
+        <header>
+          <span class="badge"></span>
+          <h3>Filter</h3>
+          <button type="button" class="button">Copy</button>
+          <button type="button" class="button">Reset</button>
+        </header>
+        <svg class="display" viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+          <path class="quiet" />
+          <path class="quiet" />
+          <path class="active" />
+        </svg>
+        <div class="choices" role="group" aria-label="Filter shape">
+          <button type="button" class="button" aria-pressed="true" data-shape="0">Low</button>
+          <button type="button" class="button" aria-pressed="false" data-shape="1">Band</button>
+          <button type="button" class="button" aria-pressed="false" data-shape="2">High</button>
+        </div>
+        <div class="knobs"></div>
+        <p class="hint">Drag the curve to set cutoff and resonance.</p>
+      </div>
+    </template>
+  </body>
+</html>

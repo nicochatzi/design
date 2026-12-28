@@ -1,0 +1,5 @@
+/* Self-hosted JetBrains Mono and Figtree. scale.css names them as --face-mono and --face-label.
+   Anything that ships these fonts must also ship fonts-licence.txt. */
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght-italic.css";
+@import "@fontsource-variable/figtree/wght.css";

@@ -1,0 +1,60 @@
+/* Sizes, space, shape and motion. px, so a project's root font size cannot change them.
+   Variables only: loading this file changes nothing on its own. When to use what: DESIGN.md.
+   Names stay clear of Tailwind's theme (--text-*, --spacing, --radius) and of --gap, a colour in
+   the plugins. */
+:root {
+  --face-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --face-label: "Figtree Variable", system-ui, sans-serif;
+
+  --type-11: 11px;
+  --type-12: 12px;
+  --type-13: 13px;
+  --type-14: 14px;
+  --type-16: 16px;
+  --type-20: 20px;
+  --type-24: 24px;
+  --type-name: clamp(36px, calc(24px + 4.5vw), 60px);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --lead-name: 1.1;
+  --lead-control: 1.25;
+  --lead-text: 1.5;
+
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-seam: 3px;
+  --space-control: 10px;
+  --space-panel: 14px;
+
+  --corner: 4px;
+  --corner-outer: 6px;
+  --corner-round: 999px;
+
+  --rule-thin: 1px;
+  --rule-thick: 2px;
+
+  --control-compact: 26px;
+  --control-regular: 36px;
+  --control-touch: 44px;
+
+  /* Duration and easing together: transition: color var(--motion) */
+  --motion: 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0s;
+  }
+}
