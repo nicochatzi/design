@@ -2,33 +2,42 @@
   "name": "@htz/design",
   "version": "0.1.0",
   "private": true,
-  "description": "The htz design language: colours, scales, fonts, rules and a colour check.",
+  "description": "The htz design language and identity: colours, scales, fonts, rules, icons and a colour check.",
   "license": "MIT",
   "type": "module",
   "files": [
     "css",
     "check/htz-check.mjs",
+    "identity",
+    "gallery/product.html",
+    "gallery/product.css",
     "skill",
-    "DESIGN.md"
+    "DESIGN.md",
+    "VOICE.md"
   ],
   "exports": {
     "./htz.css": "./css/htz.css",
     "./scale.css": "./css/scale.css",
     "./fonts.css": "./css/fonts.css",
     "./fonts-licence.txt": "./css/fonts-licence.txt",
+    "./identity/*": "./identity/*",
     "./package.json": "./package.json"
   },
   "bin": {
-    "htz-check": "./check/htz-check.mjs"
+    "htz-check": "./check/htz-check.mjs",
+    "htz-export": "./identity/export.mjs"
   },
   "scripts": {
     "check": "biome check . && node --test check/*.test.mjs && node check/htz-check.mjs . ':!check' && vite build gallery",
+    "export": "node identity/export.mjs --all",
     "format": "biome check --write .",
     "gallery": "vite gallery"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@resvg/resvg-js": "2.6.2",
+    "fontkit": "3.1.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

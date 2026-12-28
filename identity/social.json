@@ -1,0 +1,20 @@
+[
+  { "file": "htz", "line": "Small instruments you can play in the browser." },
+  {
+    "file": "halo",
+    "product": "halo",
+    "line": "Play along with shifting chords, bass and plucked notes on a folding surface."
+  },
+  {
+    "file": "plaits",
+    "product": "plaits",
+    "line": "Play up to eight voices, each with one of 24 sound models."
+  },
+  {
+    "file": "tempctl",
+    "product": "tempctl",
+    "line": "Edit the six voices of a Tempest from your computer."
+  },
+  { "file": "midimon", "product": "midimon", "line": "Watch MIDI messages as they arrive." },
+  { "file": "post", "title": "How a growing branch in Zig ends up making a sound in the browser" }
+]

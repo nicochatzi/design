@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <path fill="var(--signal, currentColor)" d="M0 0h56v12h-56z"/>
+  <path fill="currentColor" d="M0 22h24v12h-24zM32 22h24v12h-24zM0 44h8v12h-8zM16 44h8v12h-8zM32 44h8v12h-8zM48 44h8v12h-8z"/>
+</svg>
