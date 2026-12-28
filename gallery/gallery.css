@@ -138,18 +138,18 @@ p .token {
   color: var(--signal);
 }
 
-/* Buttons. data-show pins a state that otherwise needs a pointer or a keyboard. */
-.button {
+/* Buttons: action, icon, segment. data-show pins a state that otherwise needs a pointer or a
+   keyboard. */
+.button,
+.icon-button,
+.segments button {
   --tone: var(--action);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--control-regular);
-  padding: 0 var(--space-12);
-  border: var(--rule-thin) solid color-mix(in srgb, var(--muted) 40%, transparent);
+  border: 0;
   border-radius: var(--corner);
   background: transparent;
-  color: var(--tone);
   font-family: inherit;
   font-size: var(--type-14);
   font-weight: var(--weight-semibold);
@@ -158,12 +158,58 @@ p .token {
   cursor: pointer;
   transition:
     background-color var(--motion),
-    border-color var(--motion);
+    border-color var(--motion),
+    color var(--motion);
+}
+.button {
+  min-height: var(--control-regular);
+  padding: 0 var(--space-12);
+  border: var(--rule-thin) solid color-mix(in srgb, var(--muted) 40%, transparent);
+  color: var(--tone);
+}
+.icon-button {
+  flex-shrink: 0;
+  width: var(--control-regular);
+  height: var(--control-regular);
+  padding: 0;
+  color: var(--muted);
+}
+.segments {
+  display: flex;
+  gap: var(--space-2);
+  min-height: var(--control-regular);
+  padding: var(--space-2);
+  border-radius: var(--corner-outer);
+  background: var(--panel);
+}
+.segments button {
+  flex: 1 1 auto;
+  padding: 0 var(--space-12);
+  color: var(--muted);
+}
+.compact,
+.plugin :is(.button, .icon-button, .segments button) {
+  --tone: var(--ink);
+  font-family: var(--face-label);
+  font-size: var(--type-12);
 }
 .button.compact,
 .plugin .button {
-  --tone: var(--ink);
   min-height: var(--control-compact);
+  padding: 0 var(--space-control);
+}
+.icon-button.compact,
+.plugin .icon-button {
+  width: var(--control-compact);
+  height: var(--control-compact);
+}
+.segments.compact,
+.plugin .segments {
+  min-height: var(--control-compact);
+  background: var(--ground);
+}
+.segments.compact button,
+.plugin .segments button {
   padding: 0 var(--space-control);
   font-family: var(--face-label);
   font-size: var(--type-12);
@@ -172,21 +218,58 @@ p .token {
   min-height: var(--control-touch);
   padding: 0 var(--space-16);
 }
+.icon-button.touch {
+  width: var(--control-touch);
+  height: var(--control-touch);
+}
+.segments.touch {
+  min-height: var(--control-touch);
+}
+.segments.touch button {
+  padding: 0 var(--space-16);
+}
 .button:hover:not(:disabled),
 .button[data-show="hover"] {
   border-color: var(--tone);
+}
+.icon-button:hover:not(:disabled),
+.icon-button[data-show="hover"] {
+  background: var(--raised);
+  color: var(--tone);
+}
+.segments button:hover:not(:disabled),
+.segments button[data-show="hover"] {
+  color: var(--ink);
 }
 .button[aria-pressed="true"] {
   border-color: var(--tone);
   background: color-mix(in srgb, var(--tone) 10%, transparent);
 }
-.button:disabled {
+.icon-button[aria-pressed="true"],
+.icon-button[aria-pressed="true"]:hover:not(:disabled),
+.segments button[aria-pressed="true"] {
+  background: var(--line);
+  color: var(--ink);
+}
+button:disabled {
   opacity: 0.4;
   cursor: default;
 }
-.button[data-show="focus"] {
+button[data-show="focus"] {
   outline: var(--rule-thick) solid var(--signal);
   outline-offset: var(--space-2);
+}
+.segments button:is(:focus-visible, [data-show="focus"]) {
+  outline-offset: 0;
+}
+.icon-button svg {
+  width: var(--space-16);
+  height: var(--space-16);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .row,
 .actions {
@@ -204,6 +287,18 @@ p .token {
 }
 .states .token {
   color: var(--muted);
+}
+.states .segments {
+  width: fit-content;
+  max-width: 100%;
+}
+.named {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  min-width: var(--space-48);
+  color: var(--muted);
+  font-size: var(--type-12);
 }
 .states li:first-child {
   padding: var(--space-panel);
@@ -230,9 +325,41 @@ p .token {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: var(--space-24);
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
   min-height: var(--control-touch);
-  padding: 0 var(--space-panel);
+  padding: var(--space-8) var(--space-panel);
+  border-radius: var(--corner-outer) var(--corner-outer) var(--corner) var(--corner);
+  color: var(--muted);
+  font-size: var(--type-13);
+}
+.bar strong {
+  color: var(--signal);
+  font: var(--weight-bold) var(--type-20) / var(--lead-name) var(--face-mono);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.stepper output {
+  min-width: 80px;
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+}
+.layer {
+  border-radius: var(--corner);
+  background: var(--panel);
+}
+.plugin .bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  min-height: var(--control-touch);
+  padding: var(--space-8) var(--space-panel);
   border-radius: var(--corner-outer) var(--corner-outer) var(--corner) var(--corner);
   color: var(--muted);
   font-size: var(--type-13);
@@ -289,13 +416,6 @@ p .token {
 }
 .display .active {
   stroke-width: var(--rule-thick);
-}
-.choices {
-  display: flex;
-  gap: var(--space-4);
-}
-.choices .button {
-  flex: 1;
 }
 .knobs {
   display: grid;
@@ -640,6 +760,9 @@ code {
   }
 }
 @media (max-width: 640px) {
+  .states .segments button {
+    padding: 0 var(--space-6);
+  }
   main {
     padding: var(--space-24) var(--space-16) var(--space-48);
   }

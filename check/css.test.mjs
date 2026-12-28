@@ -67,6 +67,15 @@ for (const [theme, selector, action] of [
   });
 }
 
+test('a chosen segment stands out from its surface in both themes', () => {
+  for (const selector of [':root', '\\.light']) {
+    const { line, ground, panel, ink, muted } = block(selector);
+    assert.ok(contrast(line, ground) >= 1.6, 'chosen segment');
+    assert.ok(contrast(line, panel) >= 1.5, 'chosen icon button');
+    assert.ok(contrast(ink, muted) >= 1.6, 'chosen text against the rest');
+  }
+});
+
 test('both themes define the same colours', () => {
   assert.deepEqual(Object.keys(block(':root')), Object.keys(block('\\.light')));
 });

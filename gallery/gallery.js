@@ -22,8 +22,8 @@ for (const [name, job] of [
   ['--well', 'Code blocks, gaps between panels'],
   ['--ground', 'Page, plugin displays'],
   ['--panel', 'Panels'],
-  ['--raised', 'Knob caps, solid parts on panels'],
-  ['--line', 'Separators, inactive tracks'],
+  ['--raised', 'Knob caps, icon buttons on hover'],
+  ['--line', 'Separators, inactive tracks, the chosen tab'],
 ]) {
   const item = el('li', {}, token(name), el('span', { textContent: job }), shown(name));
   item.style.background = `var(${name})`;
@@ -139,28 +139,41 @@ for (const [size, job] of [
   $('.heights').append(el('li', {}, button, token(name), shown(name)));
 }
 
-// Buttons
+// Buttons: every kind, state and height
 
-for (const [size, place] of [
-  ['compact', 'Plugins'],
-  ['regular', 'Website'],
-  ['touch', 'Navigation on a phone'],
+const states = [
+  ['Off', {}],
+  ['Hover', {}],
+  ['On', { ariaPressed: 'true' }],
+  ['Focus', {}],
+  ['Unavailable', { disabled: true }],
+];
+for (const [list, className] of [
+  ['#actions', 'button'],
+  ['#icons', 'icon-button'],
+  ['#segments', ''],
 ]) {
-  const row = el('div', { className: 'row' });
-  for (const [text, props] of [
-    ['Off', {}],
-    ['Hover', {}],
-    ['On', { ariaPressed: 'true' }],
-    ['Focus', {}],
-    ['Unavailable', { disabled: true }],
+  for (const [size, place] of [
+    ['compact', 'Plugins'],
+    ['regular', 'Website'],
+    ['touch', 'Navigation on a phone'],
   ]) {
-    const button = el('button', { type: 'button', textContent: text, ...props });
-    button.className = `button ${size}`;
-    button.dataset.show = text.toLowerCase();
-    row.append(button);
+    const row = el('div', { className: list === '#segments' ? `segments ${size}` : 'row' });
+    for (const [text, props] of states) {
+      const button = el('button', { type: 'button', textContent: text, ...props });
+      button.className = className && `${className} ${size}`;
+      button.dataset.show = text.toLowerCase();
+      if (list !== '#icons') {
+        row.append(button);
+        continue;
+      }
+      button.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#next" /></svg>';
+      button.ariaLabel = `Next, ${text.toLowerCase()}`;
+      row.append(el('span', { className: 'named' }, button, text));
+    }
+    const label = el('p', {}, `${place} `, token(`--control-${size}`));
+    $(list).append(el('li', {}, label, row));
   }
-  const label = el('p', {}, `${place} `, token(`--control-${size}`));
-  $('.states').append(el('li', {}, label, row));
 }
 
 // Plugin panel. The curve is a real two-pole response.
@@ -264,6 +277,20 @@ addLayer('B', '--blue', {
   spread: 0.6,
   shape: 1,
 });
+
+const presets = ['Warm pad', 'Glass bell', 'Low tide'];
+$$('.stepper button').forEach((button, i) => {
+  button.addEventListener('click', () => {
+    const name = $('.stepper output');
+    const step = i ? 1 : presets.length - 1;
+    name.value = presets[(presets.indexOf(name.value) + step) % presets.length];
+  });
+});
+for (const tab of $$('.bar .segments button')) {
+  tab.addEventListener('click', () => {
+    for (const other of $$('.bar .segments button')) other.ariaPressed = String(other === tab);
+  });
+}
 
 // Motion and theme
 

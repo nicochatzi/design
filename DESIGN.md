@@ -19,8 +19,8 @@ changes every product.
 | --------------------- | ---------------------------------------------------------------------- |
 | `--well`              | Deepest surface: code blocks, gaps between panels                      |
 | `--ground`            | Page background, plugin displays                                       |
-| `--panel`, `--raised` | Panels, then knob caps and other solid parts                           |
-| `--line`              | Thin separators, inactive tracks, a menu row under the pointer         |
+| `--panel`, `--raised` | Panels, then knob caps and an icon button under the pointer            |
+| `--line`              | Thin separators, inactive tracks, the chosen segment or tab            |
 | `--ink`, `--muted`    | Text, then secondary text and tree lines                               |
 | `--signal`            | You are here: the name, current page, focus, cursor                    |
 | `--action`            | You can use this: links and controls on the site                       |
@@ -72,7 +72,8 @@ more only look like mistakes next to each other.
 - Shadows only under things that float: menus, help and dialogs. There a shadow is true, because the
   thing covers something else. A panel lies flat, so it has none.
 - `--corner` on controls and panels, in plugins and on the site alike, so a control looks the same
-  wherever it is. `--corner-outer` on outer panels only. `--corner-round` means a
+  wherever it is. `--corner-outer` on outer panels, and on the
+  surface around segments so the two curves stay parallel. `--corner-round` means a
   knob, a badge or a toggle, so shape tells you what a thing is.
 - `--rule-thin` for separators. `--rule-thick` for the focus ring, which is `--signal` and sits
   `--space-2` away so that it shows on any surface.
@@ -80,26 +81,37 @@ more only look like mistakes next to each other.
 
 ## Buttons
 
-Buttons are outlined everywhere. An outline marks something you can press without adding another
-surface, so a panel full of buttons stays quiet and the drawing stays the brightest thing on it.
+An outline points at the few things that act. Outlining every button made dense plugin panels busy,
+so there are three kinds, and only the first has a border.
 
-Only buttons get an outline, including a row of them for exclusive choices. Panels, displays,
-dialogs, notices and other containers never do: surface steps separate those. If everything had an
-outline, it would no longer say "press this".
+- **Action buttons** have a text label and do something: Generate, Freeze, Save scene. They are
+  outlined.
+- **Icon buttons**, including previous and next arrows, have no border. The icon is enough, and it
+  always has a name for screen readers. The site's `[ ]` theme switch is one; its brackets stay.
+- **Segmented choices and tabs** sit together on one shared surface, because they are one control with
+  several answers. The surface is `--ground` on a panel and `--panel` on the page, so it always shows.
+  The chosen one is a shaded step, not a border.
 
-A button has one tone: `--action` on the site, `--ink` in plugins, where a hue means data.
+Panels, displays, dialogs, notices and other containers never get an outline: surface steps separate
+those.
 
-| State       | Look                                                                |
-| ----------- | ------------------------------------------------------------------- |
-| Off         | Text in the tone, `--rule-thin` border in `--muted` at 40%, no fill |
-| Hover       | The border takes the tone                                           |
-| On          | The border takes the tone, and the tone fills the button at 10%     |
-| Focus       | The state it is in, plus the focus ring                             |
-| Unavailable | The whole button at 40%, and it does not answer the pointer         |
+Tone is `--action` on the site and `--ink` in plugins, where a hue means data.
 
-- Hover has no fill and on does, so a button under the pointer never looks switched on.
+| State        | Action button                                                | Icon button                          | Segment or tab                               |
+| ------------ | ------------------------------------------------------------ | ------------------------------------ | -------------------------------------------- |
+| Off          | Tone text, `--rule-thin` border in `--muted` at 40%, no fill | `--muted` icon, no fill              | `--muted` text, no fill                      |
+| Hover        | Border takes the tone                                        | `--raised` fill, icon takes the tone | Text turns `--ink`, no fill                  |
+| On or chosen | Border takes the tone, tone fills it at 10%                  | `--line` fill, `--ink` icon          | `--line` fill, `--ink` text                  |
+| Focus        | The state it is in, plus the focus ring                      | Same                                 | Same, with no gap, so it covers no neighbour |
+| Unavailable  | The whole button at 40%, and it ignores the pointer          | Same                                 | Same                                         |
+
+- A chosen state always changes two things, the fill and the text or icon. Either alone is too faint,
+  most of all on paper. Never use `--raised` for it: that step is for hover.
+- Hover never looks chosen, so you can tell where the pointer is from what is on.
+- `--line` carries `--ink` only. `--muted` and the hues do not reach 4.5:1 on it.
 - All three heights share these states. Compact uses `--type-12` and `--space-control` at the sides,
-  regular `--type-14` and `--space-12`, touch `--type-14` and `--space-16`.
+  regular `--type-14` and `--space-12`, touch `--type-14` and `--space-16`. An icon button is square.
+  A segmented control is that height in total, with `--space-2` around its segments.
 
 ## Drawing and motion
 
