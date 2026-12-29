@@ -10,6 +10,10 @@ Ink, paper, signal. A quiet surface, one name in the signal colour, and somethin
 thin lines. If a screen has a big mono name in sand, a drawing that moves with the sound, and
 little else competing with them, it is htz.
 
+Show, don't tell. Symbols, drawings and controls come first, and words stay hidden until someone asks
+for them. A screen needs its name and short labels for its controls. Explanations go behind the info
+button. Wording for search engines and screen readers goes in titles, descriptions and accessible names.
+
 ## Colour
 
 Use the variables in `css/htz.css`. Never write a colour value anywhere else, so that one edit
