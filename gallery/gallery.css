@@ -337,16 +337,95 @@ button[data-show="focus"] {
   color: var(--signal);
   font: var(--weight-bold) var(--type-20) / var(--lead-name) var(--face-mono);
 }
-.stepper {
+/* Presets: one control, on its own surface like segments. The menu floats, so it has a shadow. */
+.presets {
+  position: relative;
   display: flex;
   align-items: center;
+  gap: var(--space-2);
   margin-left: auto;
+  padding: var(--space-2);
+  border-radius: var(--corner-outer);
+  background: var(--ground);
 }
-.stepper output {
-  min-width: 80px;
+.preset-name,
+.menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: var(--control-compact);
+  padding: 0 var(--space-8);
+  border: 0;
+  border-radius: var(--corner);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.preset-name {
+  min-width: 124px;
   color: var(--ink);
   font-weight: var(--weight-semibold);
-  text-align: center;
+}
+.preset-name:hover {
+  background: var(--raised);
+}
+.preset-name[aria-expanded="true"] {
+  background: var(--line);
+}
+:is(.preset-name, .menu) svg {
+  width: var(--space-12);
+  height: var(--space-12);
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.preset-name svg {
+  color: var(--muted);
+}
+.menu {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + var(--space-4));
+  left: 0;
+  display: grid;
+  gap: var(--space-8);
+  width: max(100%, 220px);
+  padding: var(--space-6);
+  border-radius: var(--corner-outer);
+  background: var(--raised);
+  box-shadow: 0 var(--space-8) var(--space-24) var(--shade);
+}
+.menu[hidden] {
+  display: none;
+}
+.menu div {
+  display: grid;
+  gap: var(--space-2);
+}
+.menu span {
+  padding: var(--space-4) var(--space-8) var(--space-2);
+  font-size: var(--type-11);
+}
+/* A menu item has a segment's states, and the chosen one a check mark as well. */
+.menu button {
+  color: var(--muted);
+}
+.menu button:hover {
+  color: var(--ink);
+}
+.menu button[aria-checked="true"] {
+  background: var(--line);
+  color: var(--ink);
+}
+.menu button:not([aria-checked="true"]) svg {
+  visibility: hidden;
+}
+.menu button:focus-visible {
+  outline-offset: 0;
 }
 .layer {
   border-radius: var(--corner);
@@ -396,6 +475,49 @@ button[data-show="focus"] {
   color: var(--ground);
   font: var(--weight-bold) var(--type-11) / 1 var(--face-mono);
 }
+/* The badge mutes its layer. Muted, it is the chosen step and the layer fades but still works. */
+button.badge {
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+button.badge:hover {
+  background: color-mix(in oklab, var(--hue) 80%, var(--ink));
+}
+button.badge[aria-pressed="true"] {
+  background: var(--line);
+  color: var(--ink);
+}
+.muted :is(.view, .segments, .knobs) {
+  opacity: 0.4;
+}
+/* The meter stands beside the display it measures and fills from its middle: up is more. */
+.view {
+  display: flex;
+  gap: var(--space-6);
+}
+.meter {
+  position: relative;
+  width: var(--space-6);
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: var(--space-2);
+  background: var(--ground);
+}
+.meter i {
+  position: absolute;
+  inset: 0 0 50%;
+  background: var(--hue);
+  transform: scaleY(var(--level));
+  transform-origin: bottom;
+}
+.meter::after {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: var(--rule-thin);
+  background: var(--muted);
+  content: "";
+}
 .display {
   display: block;
   width: 100%;
@@ -418,24 +540,49 @@ button[data-show="focus"] {
   stroke-width: var(--rule-thick);
 }
 .knobs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
   gap: var(--space-4);
 }
 .knob {
   display: grid;
   justify-items: center;
   gap: var(--space-2);
-}
-.knob output {
+  min-width: 64px;
   color: var(--muted);
+}
+.knob.large {
+  color: var(--ink);
+  font-size: var(--type-13);
+}
+/* The label turns into the value under the pointer, on focus or while turning. */
+.knob output {
+  display: none;
+  color: var(--ink);
   font: var(--weight-regular) var(--type-11) / var(--lead-control) var(--face-mono);
+}
+.knob:is(:hover, :focus-within) > span:not(.dial) {
+  display: none;
+}
+.knob:is(:hover, :focus-within) output {
+  display: block;
+}
+.knob.large output {
+  font-size: var(--type-12);
 }
 .dial {
   position: relative;
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--corner-round);
+}
+.large .dial {
+  width: 58px;
+  height: 58px;
+}
+.dial svg {
+  display: block;
 }
 .dial:has(:focus-visible) {
   outline: var(--rule-thick) solid var(--signal);
@@ -461,6 +608,11 @@ button[data-show="focus"] {
 .dial .arc.on {
   stroke: var(--hue);
   stroke-dasharray: calc(var(--turn) * 270) 360;
+}
+/* A knob with a middle draws its arc from there. */
+.middle .arc.on {
+  stroke-dasharray: calc(max(var(--turn) - 0.5, 0.5 - var(--turn)) * 270) 360;
+  stroke-dashoffset: calc(min(var(--turn), 0.5) * -270);
 }
 .dial .cap {
   fill: var(--raised);

@@ -237,19 +237,33 @@ const knobs = [
   ['resonance', 'Resonance', (v) => `${Math.round(v * 100)}%`],
   ['attack', 'Attack', (v) => `${Math.round(1 + v * v * 999)} ms`],
   ['decay', 'Decay', (v) => `${Math.round(5 + v * v * 1995)} ms`],
-  ['spread', 'Spread', (v) => `${Math.round(v * 100)}%`],
+  [
+    'pan',
+    'Pan',
+    (v) =>
+      v === 0.5
+        ? 'Centre'
+        : `${Math.round(Math.abs(v - 0.5) * 200)}% ${v < 0.5 ? 'left' : 'right'}`,
+  ],
 ];
+// Size ranks them: the two a person reaches for first are large. Pan has a middle.
+const large = ['cutoff', 'resonance'];
+const middle = ['pan'];
 function hertz(v) {
   return 20 * 1000 ** v;
 }
 
-function response({ cutoff, resonance }, shape) {
+function decibels({ cutoff, resonance }, shape, frequency) {
   const q = 0.6 * 14 ** resonance;
+  const w = frequency / hertz(cutoff);
+  const gain = [1, w / q, w * w][shape] / Math.hypot(1 - w * w, w / q);
+  return 20 * Math.log10(Math.max(gain, 1e-4));
+}
+
+function response(state, shape) {
   const points = [];
   for (let x = 0; x <= 400; x += 2) {
-    const w = hertz(x / 400) / hertz(cutoff);
-    const gain = [1, w / q, w * w][shape] / Math.hypot(1 - w * w, w / q);
-    const y = 60 - 20 * Math.log10(Math.max(gain, 1e-4)) * 2;
+    const y = 60 - decibels(state, shape, hertz(x / 400)) * 2;
     points.push(`${x},${Math.min(140, Math.max(4, y)).toFixed(1)}`);
   }
   return `M${points.join('L')}`;
@@ -258,10 +272,18 @@ function response({ cutoff, resonance }, shape) {
 function addLayer(name, hue, state) {
   const layer = $('#layer').content.cloneNode(true).firstElementChild;
   layer.style.setProperty('--hue', `var(${hue})`);
-  $('.badge', layer).textContent = name;
+  const badge = $('.badge', layer);
+  badge.textContent = name;
+  badge.addEventListener('click', () => {
+    badge.ariaPressed = String(layer.classList.toggle('muted'));
+    badge.ariaLabel = `${layer.classList.contains('muted') ? 'Unmute' : 'Mute'} layer ${name}`;
+  });
+  badge.ariaLabel = `Mute layer ${name}`;
 
   for (const [key, label] of knobs) {
-    const knob = el('label', { className: 'knob' });
+    const knob = el('label', {
+      className: `knob ${large.includes(key) ? 'large' : ''} ${middle.includes(key) ? 'middle' : ''}`,
+    });
     knob.dataset.knob = key;
     knob.innerHTML = `<span class="dial"><svg viewBox="0 0 42 42" aria-hidden="true">
       <circle class="arc" cx="21" cy="21" r="18" pathLength="360" />
@@ -270,6 +292,11 @@ function addLayer(name, hue, state) {
       <input type="range" min="0" max="1" step="0.01"></span><span>${label}</span><output></output>`;
     $('input', knob).addEventListener('input', (event) => {
       state[key] = event.target.valueAsNumber;
+      draw();
+    });
+    $('input', knob).addEventListener('dblclick', () => {
+      if (!middle.includes(key)) return;
+      state[key] = 0.5;
       draw();
     });
     $('.knobs', layer).append(knob);
@@ -311,6 +338,14 @@ function addLayer(name, hue, state) {
       $('output', knob).textContent = format(state[key]);
       knob.style.setProperty('--turn', state[key]);
     }
+    // A true reading of the curve above, so the meter moves with the knobs: the gallery has no sound.
+    const gain = Math.min(24, Math.max(-24, decibels(state, state.shape, 1000)));
+    const text = `${gain > 0.05 ? '+' : ''}${gain.toFixed(1)} dB`;
+    const meter = $('.meter', layer);
+    meter.style.setProperty('--level', gain / 24);
+    meter.ariaLabel = `Layer ${name} gain at 1 kHz`;
+    meter.ariaValueNow = gain.toFixed(1);
+    meter.ariaValueText = meter.title = text;
   }
   draw();
   $('.plugin').append(layer);
@@ -320,7 +355,7 @@ addLayer('A', '--sand', {
   resonance: 0.45,
   attack: 0.1,
   decay: 0.6,
-  spread: 0.3,
+  pan: 0.5,
   shape: 0,
 });
 addLayer('B', '--blue', {
@@ -328,18 +363,71 @@ addLayer('B', '--blue', {
   resonance: 0.7,
   attack: 0.4,
   decay: 0.8,
-  spread: 0.6,
+  pan: 0.7,
   shape: 1,
 });
 
-const presets = ['Warm pad', 'Glass bell', 'Low tide'];
-$$('.stepper button').forEach((button, i) => {
-  button.addEventListener('click', () => {
-    const name = $('.stepper output');
-    const step = i ? 1 : presets.length - 1;
-    name.value = presets[(presets.indexOf(name.value) + step) % presets.length];
-  });
+// Presets: arrows step through the same list the name opens.
+const groups = [
+  ['Pads', ['Warm pad', 'Low tide', 'Slow dawn']],
+  ['Bells', ['Glass bell', 'Thin air']],
+];
+const presets = groups.flatMap(([, names]) => names);
+const menu = $('.presets .menu');
+const opener = $('.preset-name');
+function choose(name) {
+  $('span', opener).textContent = name;
+  for (const item of $$('button', menu)) item.ariaChecked = String(item.dataset.name === name);
+}
+function open(shown) {
+  menu.hidden = !shown;
+  opener.ariaExpanded = String(shown);
+  if (shown) $('[aria-checked=true]', menu).focus();
+}
+for (const [group, names] of groups) {
+  const list = el('div', { role: 'group', ariaLabel: group }, el('span', { textContent: group }));
+  for (const name of names) {
+    const item = el('button', { type: 'button', role: 'menuitemradio', textContent: name });
+    item.dataset.name = name;
+    item.insertAdjacentHTML(
+      'beforeend',
+      '<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#check" /></svg>',
+    );
+    item.addEventListener('click', () => {
+      choose(name);
+      open(false);
+      opener.focus();
+    });
+    list.append(item);
+  }
+  menu.append(list);
+}
+choose(presets[0]);
+opener.addEventListener('click', () => open(menu.hidden));
+menu.addEventListener('keydown', (event) => {
+  const items = $$('button', menu);
+  const step = { ArrowDown: 1, ArrowUp: items.length - 1 }[event.key];
+  if (step) {
+    event.preventDefault();
+    items[(items.indexOf(document.activeElement) + step) % items.length].focus();
+  }
+  if (event.key === 'Escape') {
+    open(false);
+    opener.focus();
+  }
 });
+document.addEventListener('pointerdown', (event) => {
+  if (!menu.hidden && !event.target.closest('.presets')) open(false);
+});
+for (const [label, step] of [
+  ['Previous preset', presets.length - 1],
+  ['Next preset', 1],
+]) {
+  $(`.presets [aria-label="${label}"]`).addEventListener('click', () => {
+    const now = presets.indexOf($('span', opener).textContent);
+    choose(presets[(now + step) % presets.length]);
+  });
+}
 for (const tab of $$('.bar .segments button')) {
   tab.addEventListener('click', () => {
     for (const other of $$('.bar .segments button')) other.ariaPressed = String(other === tab);
