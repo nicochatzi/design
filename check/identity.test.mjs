@@ -57,7 +57,7 @@ test('the name is the same drawing everywhere, with its own z', () => {
 
 test('16px drawings are sharp at 1x and 2x, with 1px empty all round', () => {
   const small = drawings.filter((file) => file.endsWith('-16.svg'));
-  assert.equal(small.length, 5);
+  assert.equal(small.length, 6);
   const allowed = ['ground', 'ink', 'signal'].map((name) => colours[name]);
   for (const file of small) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="${colours.ground}" d="M0 0h16v16H0z"/>${mark(file.slice(0, -4))}</svg>`;

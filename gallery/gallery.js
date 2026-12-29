@@ -41,7 +41,7 @@ function drawMark(svg) {
   svg.innerHTML = drawing.documentElement.innerHTML;
 }
 
-for (const name of ['halo', 'plaits', 'tempctl', 'midimon']) {
+for (const name of ['halo', 'plaits', 'tempctl', 'midimon', 'over']) {
   const item = el('li');
   item.innerHTML = `<svg aria-hidden="true" data-mark="${name}" class="icon"></svg>
     <span class="one-colour"><svg aria-hidden="true" data-mark="${name}" class="icon"></svg></span>
@@ -51,7 +51,7 @@ for (const name of ['halo', 'plaits', 'tempctl', 'midimon']) {
     <span>${name}</span>`;
   $('.products').append(item);
 }
-for (const name of ['htz', 'halo', 'plaits', 'tempctl', 'midimon']) {
+for (const name of ['htz', 'halo', 'plaits', 'tempctl', 'midimon', 'over']) {
   const icon = el('img', { src: images[`${name}/icon-512`], alt: '', width: 64, height: 64 });
   $('.files').append(el('li', {}, icon, name));
 }
@@ -62,6 +62,7 @@ for (const [name, alt] of [
   ['plaits', 'plaits'],
   ['tempctl', 'tempctl'],
   ['midimon', 'midimon'],
+  ['over', 'over'],
 ]) {
   const image = el('img', { src: images[`social/${name}`], alt, width: 1200, height: 630 });
   $('.social').append(el('li', {}, image));

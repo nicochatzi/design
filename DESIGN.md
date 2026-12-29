@@ -162,7 +162,7 @@ into the crossbar of the t. Don't resize or respace the parts; use `lockup.svg`.
 **Product icons** share the symbol's bars. To draw the next one:
 
 1. Pick one thing the product shows or does: halo is a ring, plaits is woven strands, tempctl is six
-   pads, midimon is notes on a roll. Never an initial, a knob or a waveform: every product has those.
+   pads, midimon is notes on a roll, over is sheets laid over each other. Never an initial, a knob or a waveform: every product has those.
 2. Use a grid of 14 by 14. In `name.svg` a step is 4 units, so the drawing is 56 by 56 and reaches two
    opposite edges.
 3. Only upright and level rectangles, 2 or more steps thick, with 1 step between neighbours. No curves

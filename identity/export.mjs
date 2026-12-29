@@ -70,7 +70,7 @@ function saveSocial(folder, entries) {
 }
 
 function exportAll(folder) {
-  for (const name of ['htz', 'halo', 'plaits', 'tempctl', 'midimon']) {
+  for (const name of ['htz', 'halo', 'plaits', 'tempctl', 'midimon', 'over']) {
     const drawing = name === 'htz' ? 'symbol' : name;
     const favicon = tile(`${drawing}-16`, { size: 16, art: 16, corner: 2 });
     save(join(folder, name), {
