@@ -40,7 +40,8 @@ changes every product.
   focus ring, so it says "you are here", not "this went wrong".
 - An error also says in words what happened and what to do. Not everyone can see that it is coral.
 - Text reaches 4.5:1 on its surface. On `--line` only ink does, so text on it is ink.
-- In a plugin, a layer's hue tints its badge, value arcs, display and keys together.
+- In a plugin, a layer's hue tints its badge, value arcs, display, meter and keys together. Controls
+  that all layers share stay ink, so colour says which part a control belongs to before its label does.
 - Code: violet keywords, blue functions, moss strings, rose numbers, sky types, muted comments.
 
 ## Type
@@ -116,6 +117,36 @@ Tone is `--action` on the site and `--ink` in plugins, where a hue means data.
 - All three heights share these states. Compact uses `--type-12` and `--space-control` at the sides,
   regular `--type-14` and `--space-12`, touch `--type-14` and `--space-16`. An icon button is square.
   A segmented control is that height in total, with `--space-2` around its segments.
+
+## Plugin panels
+
+One panel had equal knobs in an even grid with gaps between them. It looked like a toolkit demo,
+because nothing said what mattered. These rules keep a panel ranked, full and our own.
+
+- **Two knob sizes.** Large for the one to three controls a person reaches for first, small for the
+  rest. Size is the ranking, so equal knobs claim equal weight. A third size looks like a mistake.
+- **No empty space.** The display takes what its panel has left, and panels take what the window has
+  left. An empty area looks like something that failed to load.
+- **The window resizes.** Lay it out with flex and grid, never fixed positions, and stack the panels
+  when it is narrow. Save the size with the plugin's state, so a session opens as it was left.
+- **The display is the product's own drawing** of what it does to the sound. If it could be a
+  screenshot of another maker's device, draw another.
+- **A number that follows the sound is a meter.** Nobody reads digits that change every frame. It
+  takes its layer's hue and stands upright beside the display it measures, as tall as the display.
+  Under a label or in a header it reads as part of the title. One that goes both ways fills from a
+  mark in its middle, up for more and down for less. The exact value is its tooltip and what a screen
+  reader hears.
+- **A layer's badge mutes it.** The badge already names the layer, so muting needs no second switch.
+  Muted, the badge is the chosen step, `--line` with `--ink`, and the layer's display, meter and knobs
+  fade to 40% but keep working, so a muted layer can still be set.
+- **A knob's label turns into its value** under the pointer, on focus and while it turns, so there is
+  no row of numbers under the knobs. Double-click puts a knob that has a middle back there.
+- **An effect's power button is bypass.** It is an icon button in the header, on while the effect works.
+- **Presets are one control**, in the header and the same in every plugin: previous, name, next, import
+  and export on one surface, like segments. The name opens the whole list as a menu, under group
+  headings when presets have groups. Arrows alone make someone step through every preset to find one.
+- **A menu item has a segment's states.** The chosen one also has a check mark: in a long list the
+  shaded step alone is slow to find.
 
 ## Drawing and motion
 

@@ -52,7 +52,10 @@
 
       <section id="panel">
         <h2>In use: a plugin panel</h2>
-        <p>Drag a curve or turn a knob. Each layer has one hue.</p>
+        <p>
+          Drag a curve or turn a knob. Each layer has one hue. Click a badge to mute its layer, open
+          the preset name for the whole list, and double-click Pan to centre it.
+        </p>
         <div class="plugin">
           <header class="bar">
             <strong>plaits</strong>
@@ -60,14 +63,24 @@
               <button type="button" aria-pressed="true">Perform</button>
               <button type="button" aria-pressed="false">Motion</button>
             </div>
-            <div class="stepper">
+            <div class="presets">
               <button type="button" class="icon-button" aria-label="Previous preset">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#previous" /></svg>
               </button>
-              <output>Warm pad</output>
+              <button type="button" class="preset-name" aria-haspopup="menu" aria-expanded="false">
+                <span>Warm pad</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#open" /></svg>
+              </button>
               <button type="button" class="icon-button" aria-label="Next preset">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#next" /></svg>
               </button>
+              <button type="button" class="icon-button" aria-label="Import preset">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#import" /></svg>
+              </button>
+              <button type="button" class="icon-button" aria-label="Export preset">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#export" /></svg>
+              </button>
+              <div class="menu" role="menu" aria-label="Presets" hidden></div>
             </div>
             <button type="button" class="button">Sound off</button>
           </header>
@@ -305,6 +318,10 @@
     <svg hidden aria-hidden="true">
       <symbol id="previous" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" /></symbol>
       <symbol id="next" viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" /></symbol>
+      <symbol id="open" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" /></symbol>
+      <symbol id="check" viewBox="0 0 16 16"><path d="m3 8.5 3.5 3.5L13 5" /></symbol>
+      <symbol id="import" viewBox="0 0 16 16"><path d="M8 10V2M5 5l3-3 3 3M3 10v3h10v-3" /></symbol>
+      <symbol id="export" viewBox="0 0 16 16"><path d="M8 2v8M5 7l3 3 3-3M3 10v3h10v-3" /></symbol>
       <symbol id="copy" viewBox="0 0 16 16"><path d="M6 6h7v7H6zM10 3H3v7" /></symbol>
       <symbol id="reset" viewBox="0 0 16 16"><path d="M3 3v4h4M3.5 7A5 5 0 1 1 4 11" /></symbol>
     </svg>
@@ -312,7 +329,7 @@
     <template id="layer">
       <div class="layer">
         <header>
-          <span class="badge"></span>
+          <button type="button" class="badge" aria-pressed="false"></button>
           <h3>Filter</h3>
           <button type="button" class="icon-button" aria-label="Copy layer">
             <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#copy" /></svg>
@@ -322,11 +339,16 @@
           </button>
           <button type="button" class="button">Generate</button>
         </header>
-        <svg class="display" viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
-          <path class="quiet" />
-          <path class="quiet" />
-          <path class="active" />
-        </svg>
+        <div class="view">
+          <svg class="display" viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+            <path class="quiet" />
+            <path class="quiet" />
+            <path class="active" />
+          </svg>
+          <span class="meter" role="meter" aria-valuemin="-24" aria-valuemax="24" aria-valuenow="0"
+            ><i></i></span
+          >
+        </div>
         <div class="segments" role="group" aria-label="Filter shape">
           <button type="button" aria-pressed="true" data-shape="0">Low</button>
           <button type="button" aria-pressed="false" data-shape="1">Band</button>
